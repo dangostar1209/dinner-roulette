@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>저녁 메뉴 룰렛</title>
+
+<style>
+body{
+    font-family: "Segoe UI", sans-serif;
+    background:#f5f7fb;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    color:#333;
+}
+
+#wheel{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    margin:30px auto;
+    border:8px solid #333;
+    transition:transform 4s ease-out;
+
+    background:conic-gradient(
+        #ff6b6b 0deg 60deg,
+        #ffd93d 60deg 120deg,
+        #6bcB77 120deg 180deg,
+        #4d96ff 180deg 240deg,
+        #845ef7 240deg 300deg,
+        #ff922b 300deg 360deg
+    );
+}
+
+.pointer{
+    width:0;
+    height:0;
+    margin:auto;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:40px solid #222;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    background:#4d96ff;
+    color:white;
+    cursor:pointer;
+    border-radius:10px;
+    font-size:18px;
+}
+
+button:hover{
+    background:#3478e5;
+}
+
+#result{
+    margin-top:30px;
+    font-size:28px;
+    font-weight:bold;
+    color:#222;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍽️ 저녁 메뉴 룰렛</h1>
+
+<div class="pointer"></div>
+<div id="wheel"></div>
+
+<button onclick="spin()">돌리기</button>
+
+<div id="result"></div>
+
+<script>
+const menus = [
+    "피자",
+    "치킨",
+    "마라탕",
+    "탕수육",
+    "햄버거",
+    "샌드위치"
+];
+
+let degree = 0;
+
+function spin(){
+
+    const wheel = document.getElementById('wheel');
+
+    const randomIndex =
+        Math.floor(Math.random() * menus.length);
+
+    const segment = 360 / menus.length;
+
+    const target =
+      360 * 5 +
+      (360 - (randomIndex * segment + segment / 2));
+
+    degree += target;
+
+    wheel.style.transform =
+      `rotate(${degree}deg)`;
+
+    setTimeout(()=>{
+        document.getElementById("result")
+        .innerHTML =
+        `🎉 오늘 저녁은 <br><br>${menus[randomIndex]}!`;
+    },4000);
+}
+</script>
+
+</body>
+</html>
