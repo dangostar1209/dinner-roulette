@@ -569,7 +569,18 @@ drawWheel();
 
 
 // 효과음
+function unlockAudio() {
+    try {
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
 
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+    } catch (error) {
+        console.log("오디오 활성화 실패:", error);
+    }
+}
 function playTone(frequency, duration, delay = 0) {
 
     try {
@@ -672,7 +683,7 @@ function easeOut(t) {
 function spinWheel() {
 
     if (spinning) return;
-
+unlockAudio();
     const excluded = new Set(
 
         [...document.querySelectorAll(
